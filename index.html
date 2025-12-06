@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 7 English Grammar Assessment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #2c3e50;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-bottom: 5px solid #5a67d8;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .teacher-info {
+            font-size: 1.1em;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .student-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .input-group label {
+            font-size: 0.8em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            opacity: 0.9;
+        }
+
+        .student-info input {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1em;
+            width: 250px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 30px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            color: #2d3748;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 6px;
+            height: 40px;
+            background: linear-gradient(to bottom, #667eea, #764ba2);
+            border-radius: 3px;
+        }
+
+        .section-subtitle {
+            font-size: 1.1em;
+            color: #4a5568;
+            margin-bottom: 30px;
+            font-style: italic;
+            padding-left: 20px;
+        }
+
+        /* Collapsible Panel Styles */
+        .question-panel {
+            margin-bottom: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            background: white;
+        }
+
+        .panel-header {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+
+        .panel-header:hover {
+            background: #edf2f7;
+        }
+
+        .panel-title {
+            font-weight: bold;
+            color: #2d3748;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .panel-number {
+            background: #667eea;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9em;
+            flex-shrink: 0;
+        }
+
+        .panel-toggle {
+            font-size: 1.5em;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .panel-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background: white;
+        }
+
+        .panel-content.active {
+            max-height: 2000px; /* Large enough to fit content */
+            border-top: 1px solid #e2e8f0;
+            padding: 20px;
+        }
+
+        .question-text {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            color: #2d3748;
+        }
+
+        .question-hint {
+            background: #fef5e7;
+            border-left: 4px solid #f39c12;
+            padding: 10px 15px;
+            margin: 10px 0 20px 0;
+            border-radius: 0 4px 4px 0;
+            font-size: 0.95em;
+            color: #7e5109;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option:hover {
+            border-color: #cbd5e0;
+            background: #edf2f7;
+        }
+
+        .option.selected {
+            border-color: #667eea;
+            background: #ebf8ff;
+            color: #2b6cb0;
+        }
+
+        .option input {
+            margin-right: 15px;
+            transform: scale(1.2);
+        }
+
+        /* Data Tables */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-family: Arial, sans-serif;
+            font-size: 0.9em;
+        }
+
+        .data-table th {
+            background: #667eea;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .data-table td {
+            padding: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .data-table tr:nth-child(even) {
+            background: #f7fafc;
+        }
+
+        /* Chart Styles */
+        .graph-container {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            margin: 15px 0;
+        }
+
+        .bar-graph {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 200px;
+            border-bottom: 2px solid #2d3748;
+            padding-bottom: 5px;
+        }
+
+        .bar {
+            width: 40px;
+            background: linear-gradient(to top, #667eea, #764ba2);
+            border-radius: 4px 4px 0 0;
+            position: relative;
+            transition: height 1s ease;
+        }
+
+        .bar span {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .bar-label {
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8em;
+            width: 60px;
+            text-align: center;
+        }
+
+        /* Venn Diagram */
+        .venn-container {
+            display: flex;
+            justify-content: center;
+            height: 200px;
+            position: relative;
+            margin: 20px 0;
+        }
+
+        .venn-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 3px solid;
+            position: absolute;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 20px;
+            font-weight: bold;
+            opacity: 0.8;
+        }
+
+        .venn-left {
+            border-color: #e74c3c;
+            background: rgba(231, 76, 60, 0.1);
+            left: 50%;
+            transform: translateX(-80%);
+        }
+
+        .venn-right {
+            border-color: #3498db;
+            background: rgba(52, 152, 219, 0.1);
+            right: 50%;
+            transform: translateX(80%);
+        }
+
+        .venn-center {
+            position: absolute;
+            top: 60px;
+            font-size: 2em;
+            color: #2d3748;
+            z-index: 10;
+        }
+
+        /* Timeline */
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 14px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #cbd5e0;
+            z-index: 0;
+        }
+
+        .timeline-point {
+            z-index: 1;
+            text-align: center;
+            background: #f7fafc; /* Masks line behind text */
+            padding: 0 10px;
+        }
+
+        .marker {
+            width: 30px;
+            height: 30px;
+            background: #667eea;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            border: 4px solid white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .marker.current {
+            background: #f39c12;
+            transform: scale(1.2);
+        }
+
+        /* Inputs for Open Ended */
+        .open-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1.1em;
+            margin-top: 10px;
+        }
+
+        .open-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        /* Submit Button */
+        .submit-section {
+            text-align: center;
+            padding: 40px;
+            background: #f8f9fa;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background: #2d3748;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 0.9em;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2em;
+            cursor: pointer;
+            color: #718096;
+        }
+
+        @media (max-width: 768px) {
+            .bar-graph { height: 150px; }
+            .venn-circle { width: 100px; height: 100px; }
+            .venn-left { transform: translateX(-60%); }
+            .venn-right { transform: translateX(60%); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header class="header">
+        <h1>Grade 7 English Grammar Assessment</h1>
+        <p>Present Simple and Continuous: Stative and Dynamic Verbs</p>
+        <div class="student-info">
+            <div class="input-group">
+                <label>Teacher</label>
+                <input type="text" value="MD Showket Hasan" readonly style="background: rgba(255,255,255,0.2); color: white;">
+            </div>
+            <div class="input-group">
+                <label>Student Name</label>
+                <input type="text" id="studentName" placeholder="Enter Full Name">
+            </div>
+            <div class="input-group">
+                <label>Student Number</label>
+                <input type="text" id="studentNumber" placeholder="Enter ID Number">
+            </div>
+        </div>
+    </header>
+
+    <!-- SECTION 1 -->
+    <section class="section">
+        <h2 class="section-title">Section 1: Multiple Choice Questions (50 marks)</h2>
+        <div class="section-subtitle">25 Questions • 2 Marks Each • Choose the best answer</div>
+
+        <!-- THEORETICAL QUESTIONS -->
+        <h3 style="color: #667eea; margin: 20px 0;">📝 Part A: Theoretical Knowledge</h3>
+
+        <!-- Q1 -->
+        <div class="question-panel">
+            <div class="panel-header" onclick="togglePanel(this)">
+                <div class="panel-title"><span class="panel-number">1</span> Scientific Facts</div>
+                <span class="panel-toggle">+</span>
+            </div>
+            <div class="panel-content">
+                <div class="question-text">Which of the following scientific facts is correctly expressed using the Present Simple tense?</div>
+                <div class="question-hint"><strong>Hint:</strong> Universal truths describing permanent states of nature always use the base form of the verb.</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q1" value="A"> A. Water is boiling at 100°C.</label>
+                    <label class="option"><input type="radio" name="q1" value="B"> B. Water boils at 100°C.</label>
+                    <label class="option"><input type="radio" name="q1" value="C"> C. Water boil at 100°C.</label>
+                    <label class="option"><input type="radio" name="q1" value="D"> D. Water was boiling at 100°C.</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="question-panel">
+            <div class="panel-header" onclick="togglePanel(this)">
+                <div class="panel-title"><span class="panel-number">2</span> Narrative Present</div>
+                <span class="panel-toggle">+</span>
+            </div>
+            <div class="panel-content">
+                <div class="question-text">Identify the sentence that uses the Present Simple for a "Time Traveller" function (referring to the past).</div>
+                <div class="question-hint"><strong>Hint:</strong> Look for the "narrative present," often used in spoken stories to make past events feel immediate.</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q2" value="A"> A. The train leaves at 5 PM.</label>
+                    <label class="option"><input type="radio" name="q2" value="B"> B. I am reading a history book.</label>
+                    <label class="option"><input type="radio" name="q2" value="C"> C. So, this guy walks into the room...</label>
+                    <label class="option"><input type="radio" name="q2" value="D"> D. Billionaire buys new company.</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="question-panel">
+            <div class="panel-header" onclick="togglePanel(this)">
+                <div class="panel-title"><span class="panel-number">3</span> Possession Constraints</div>
+                <span class="panel-toggle">+</span>
+            </div>
+            <div class="panel-content">
+                <div class="question-text">"She ______ a brother." Which option CANNOT fill the blank grammatically?</div>
+                <div class="question-hint"><strong>Hint:</strong> Possession is a state, not an action you "do". Stative verbs rarely take -ing.</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q3" value="A"> A. has</label>
+                    <label class="option"><input type="radio" name="q3" value="B"> B. has got</label>
+                    <label class="option"><input type="radio" name="q3" value="C"> C. is having</label>
+                    <label class="option"><input type="radio" name="q3" value="D"> D. 's got</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="question-panel">
+            <div class="panel-header" onclick="togglePanel(this)">
+                <div class="panel-title"><span class="panel-number">4</span> Headline Usage</div>
+                <span class="panel-toggle">+</span>
+            </div>
+            <div class="panel-content">
+                <div class="question-text">In headlines like "Team Wins Cup," why is Present Simple used?</div>
+                <div class="question-hint"><strong>Hint:</strong> Headlines have a unique style designed to grab attention about recent events.</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q4" value="A"> A. Event is happening now</label>
+                    <label class="option"><input type="radio" name="q4" value="B"> B. Event happens daily</label>
+                    <label class="option"><input type="radio" name="q4" value="C"> C. To make past feel immediate</label>
+                    <label class="option"><input type="radio" name="q4" value="D"> D. Editor error</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="question-panel">
+            <div class="panel-header" onclick="togglePanel(this)">
+                <div class="panel-title"><span class="panel-number">5</span> Stative Categories</div>
+                <span class="panel-toggle">+</span>
+            </div>
+            <div class="panel-content">
+                <div class="question-text">Which category includes 'hear', 'see', and 'seem'?</div>
+                <div class="question-hint"><strong>Hint:</strong> These verbs relate to how we physically perceive the world.</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q5" value="A"> A. Thoughts & Opinions</label>
+                    <label class="option"><input type="radio" name="q5" value="B"> B. Feelings & Emotions</label>
+                    <label class="option"><input type="radio" name="q5" value="C"> C. Senses & Perceptions</label>
+                    <label class="option"><input type="radio" name="q5" value="D"> D. Possession</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="question-panel">
+            <div class="panel-header" onclick="togglePanel(this)">
+                <div class="panel-title"><span class="panel-number">6</span> Dynamic 'Have'</div>
+                <span class="panel-toggle">+</span>
+            </div>
+            <div class="panel-content">
+                <div class="question-text">Select the sentence where 'have' is used as a DYNAMIC (action) verb.</div>
+                <div class="question-hint"><strong>Hint:</strong> If 'have' means 'to eat' or 'to experience', it is an action.</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q6" value="A"> A. I have a headache.</label>
+                    <label class="option"><input type="radio" name="q6" value="B"> B. She has a new car.</label>
+                    <label class="option"><input type="radio" name="q6" value="C"> C. They are having lunch.</label>
+                    <label class="option"><input type="radio" name="q6" value="D"> D. He has blue eyes.</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="question-panel">
+            <div class="panel-header" onclick="togglePanel(this)">
+                <div class="panel-title"><span class="panel-number">7</span> Annoying Habits</div>
+                <span class="panel-toggle">+</span>
+            </div>
+            <div class="panel-content">
+                <div class="question-text">"My brother is ALWAYS borrowing my clothes!" What emotion does this express?</div>
+                <div class="question-hint"><strong>Hint:</strong> 'Always' + continuous form often signals a complaint.</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q7" value="A"> A. Happiness</label>
+                    <label class="option"><input type="radio" name="q7" value="B"> B. Annoyance</label>
+                    <label class="option"><input type="radio" name="q7" value="C"> C. Indifference</label>
+                    <label class="option"><input type="radio" name="q7" value="D"> D. Surprise</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q8 -->
+        <div class="question-panel">
+            <div class="panel-header" onclick="togglePanel(this)">
+                <div class="panel-title"><span class="panel-number">8</span> Future Schedules</div>
+                <span class="panel-toggle">+</span>
+            </div>
+            <div class="panel-content">
+                <div class="question-text">Which sentence refers to a fixed future schedule?</div>
+                <div class="question-hint"><strong>Hint:</strong> Timetables (trains, cinemas) are seen as facts, so they use the Simple tense.</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q8" value="A"> A. I am meeting friends.</label>
+                    <label class="option"><input type="radio" name="q8" value="B"> B. The film starts at 8 PM.</label>
+                    <label class="option"><input type="radio" name="q8" value="C"> C. I am going to buy a ticket.</label>
+                    <label class="option"><input type="radio" name="q8" value="D"> D. Look at those clouds.</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q9 -->
+        <div class="question-panel">
+            <div class="panel-header" onclick="togglePanel(this)">
+                <div class="panel-title"><span class="panel-number">9</span> Animal Facts</div>
+                <span class="panel-toggle">+</span>
+            </div>
+            <div class="panel-content">
+                <div class="question-text">Which sentence about the animal kingdom is grammatically correct?</div>
+                <div class="question-hint"><strong>Hint:</strong> General facts about a species use Present Simple.</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q9" value="A"> A. A cheetah is running faster than a lion.</label>
+                    <label class="option"><input type="radio" name="q9" value="B"> B. Cheetahs run faster than lions.</label>
+                    <label class="option"><input type="radio" name="q9" value="C"> C. Cheetahs are running faster.</label>
+                    <label class="option"><input type="radio" name="q9" value="D"> D. A cheetah run faster.</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q10 -->
+        <div class="question-panel">
+            <div class="panel-header" onclick="togglePanel(this)">
+                <div class="panel-title"><span class="panel-number">10</span> Negative 'To Be'</div>
+                <span class="panel-toggle">+</span>
+            </div>
+            <div class="panel-content">
+                <div class="question-text">The verb 'to be' has a unique negative form for "I". Which is correct?</div>
+                <div class="question-hint"><strong>Hint:</strong> "Amn't" does not exist in standard English.</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q10" value="A"> A. I amn't</label>
+                    <label class="option"><input type="radio" name="q10" value="B"> B. I isn't</label>
+                    <label class="option"><input type="radio" name="q10" value="C"> C. I aren't</label>
+                    <label class="option"><input type="radio" name="q10" value="D"> D. I'm not</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q11 -->
+        <div class="question-panel">
+            <div class="panel-header" onclick="togglePanel(this)">
+                <div class="panel-title"><span class="panel-number">11</span> Dual-Nature Verbs</div>
+                <span class="panel-toggle">+</span>
+            </div>
+            <div class="panel-content">
+                <div class="question-text">Which pair of verbs represents a "Dual-Nature" (can be both state and dynamic)?</div>
+                <div class="question-hint"><strong>Hint:</strong> Look for verbs that change from "having an opinion" to "using your brain/senses".</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q11" value="A"> A. Know / Belong</label>
+                    <label class="option"><input type="radio" name="q11" value="B"> B. Think / Taste</label>
+                    <label class="option"><input type="radio" name="q11" value="C"> C. Like / Prefer</label>
+                    <label class="option"><input type="radio" name="q11" value="D"> D. Want / Understand</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q12 -->
+        <div class="question-panel">
+            <div class="panel-header" onclick="togglePanel(this)">
+                <div class="panel-title"><span class="panel-number">12</span> Who Questions</div>
+                <span class="panel-toggle">+</span>
+            </div>
+            <div class="panel-content">
+                <div class="question-text">In "Who ______ in London?", why do we NOT use 'do' or 'does'?</div>
+                <div class="question-hint"><strong>Hint:</strong> When the question word is the "doer", no helper is needed.</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q12" value="A"> A. Because 'London' is subject</label>
+                    <label class="option"><input type="radio" name="q12" value="B"> B. Because 'Who' is subject</label>
+                    <label class="option"><input type="radio" name="q12" value="C"> C. It's informal</label>
+                    <label class="option"><input type="radio" name="q12" value="D"> D. We should use does</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- ANALYTICAL QUESTIONS -->
+        <h3 style="color: #f39c12; margin: 30px 0 20px;">📊 Part B: Analytical & Data-Based</h3>
+
+        <!-- Q13-15 Table -->
+        <div class="question-panel">
+            <div class="panel-header" onclick="togglePanel(this)">
+                <div class="panel-title"><span class="panel-number">13-15</span> Activity Log Analysis</div>
+                <span class="panel-toggle">+</span>
+            </div>
+            <div class="panel-content">
+                <div class="question-text">Analyze the table below to answer questions 13, 14, and 15.</div>
+                <table class="data-table">
+                    <thead><tr><th>Person</th><th>Usual Habit (Saturdays)</th><th>Current Activity (This Saturday)</th></tr></thead>
+                    <tbody>
+                        <tr><td>Leo</td><td>Plays Tennis (10 AM)</td><td>Recovering from injury</td></tr>
+                        <tr><td>Mia</td><td>Works at Library</td><td>Attending a wedding</td></tr>
+                        <tr><td>Sam</td><td>Sleeps until noon</td><td>Hiking up a mountain</td></tr>
+                    </tbody>
+                </table>
+                
+                <div style="margin-top: 20px;">
+                    <p><strong>13. Leo usually ______ tennis on Saturdays, but today he ______.</strong></p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q13" value="A"> A. plays / is recovering</label>
+                        <label class="option"><input type="radio" name="q13" value="B"> B. is playing / recovers</label>
+                        <label class="option"><input type="radio" name="q13" value="C"> C. plays / recovers</label>
+                        <label class="option"><input type="radio" name="q13" value="D"> D. is playing / is recovering</label>
+                    </div>
+                </div>
+                <div style="margin-top: 20px;">
+                    <p><strong>14. Why is Sam hiking today?</strong></p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q14" value="A"> A. He hikes every Saturday</label>
+                        <label class="option"><input type="radio" name="q14" value="B"> B. He is sleeping until noon</label>
+                        <label class="option"><input type="radio" name="q14" value="C"> C. He is breaking his routine</label>
+                        <label class="option"><input type="radio" name="q14" value="D"> D. Data not available</label>
+                    </div>
+                </div>
+                <div style="margin-top: 20px;">
+                    <p><strong>15. Which sentence correctly describes Mia?</strong></p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q15" value="A"> A. She is working at the library today.</label>
+                        <label class="option"><input type="radio" name="q15" value="B"> B. She works at the library, but today she is attending a wedding.</label>
+                        <label class="option"><input type="radio" name="q15" value="C"> C. She attends a wedding every Saturday.</label>
+                        <label class="option"><input type="radio" name="q15" value="D"> D. She is working and attending a wedding.</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q16-19 Table -->
+        <div class="question-panel">
+            <div class="panel-header" onclick="togglePanel(this)">
+                <div class="panel-title"><span class="panel-number">16-19</span> Verb Category Matrix</div>
+                <span class="panel-toggle">+</span>
+            </div>
+            <div class="panel-content">
+                <table class="data-table">
+                    <thead><tr><th>Type</th><th>Rule</th><th>Examples</th></tr></thead>
+                    <tbody>
+                        <tr><td>Type A (Action)</td><td>Can use -ing</td><td>Run, Eat, Read</td></tr>
+                        <tr><td>Type B (State)</td><td><strong>Cannot</strong> use -ing</td><td>Like, Belong, Know</td></tr>
+                        <tr><td>Type C (Dual)</td><td>Context dependent</td><td>Have, Think, See</td></tr>
+                    </tbody>
+                </table>
+
+                <div style="margin-top: 20px;">
+                    <p><strong>16. Why is "I am knowing the answer" incorrect?</strong></p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q16" value="A"> A. 'Know' is Type A</label>
+                        <label class="option"><input type="radio" name="q16" value="B"> B. 'Know' is Type B (cannot use -ing)</label>
+                        <label class="option"><input type="radio" name="q16" value="C"> C. 'Know' is Type C</label>
+                    </div>
+                </div>
+                <div style="margin-top: 20px;">
+                    <p><strong>17. Which is a Type C verb used as an Action?</strong></p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q17" value="A"> A. I see a bird.</label>
+                        <label class="option"><input type="radio" name="q17" value="B"> B. I am seeing the doctor tomorrow.</label>
+                        <label class="option"><input type="radio" name="q17" value="C"> C. I think you are nice.</label>
+                    </div>
+                </div>
+                <div style="margin-top: 20px;">
+                    <p><strong>18. Which possession sentence is correct (Type B)?</strong></p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q18" value="A"> A. It is belonging to me.</label>
+                        <label class="option"><input type="radio" name="q18" value="B"> B. It belongs to me.</label>
+                        <label class="option"><input type="radio" name="q18" value="C"> C. It belong to me.</label>
+                    </div>
+                </div>
+                <div style="margin-top: 20px;">
+                    <p><strong>19. Analyze "She is wanting a phone."</strong></p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q19" value="A"> A. Incorrect: 'Want' is Type B (State)</label>
+                        <label class="option"><input type="radio" name="q19" value="B"> B. Correct: 'Want' is Type A</label>
+                        <label class="option"><input type="radio" name="q19" value="C"> C. Correct: 'Want' is Type C</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q20-22 Arrival Board -->
+        <div class="question-panel">
+            <div class="panel-header" onclick="togglePanel(this)">
+                <div class="panel-title"><span class="panel-number">20-22</span> Airport Board Analysis</div>
+                <span class="panel-toggle">+</span>
+            </div>
+            <div class="panel-content">
+                <table class="data-table">
+                    <thead><tr><th>Flight</th><th>Status</th><th>Time</th></tr></thead>
+                    <tbody>
+                        <tr><td>BA109</td><td>Departed</td><td>09:00</td></tr>
+                        <tr><td>AF442</td><td>Boarding</td><td>11:30</td></tr>
+                        <tr><td>LH900</td><td>Scheduled</td><td>14:00</td></tr>
+                    </tbody>
+                </table>
+
+                <div style="margin-top: 20px;">
+                    <p><strong>20. Which sentence about LH900 is correct?</strong></p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q20" value="A"> A. It is leaving at 14:00.</label>
+                        <label class="option"><input type="radio" name="q20" value="B"> B. It leaves at 14:00.</label>
+                        <label class="option"><input type="radio" name="q20" value="C"> C. It left at 14:00.</label>
+                    </div>
+                </div>
+                <div style="margin-top: 20px;">
+                    <p><strong>21. What is happening with AF442 right now?</strong></p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q21" value="A"> A. Passengers board.</label>
+                        <label class="option"><input type="radio" name="q21" value="B"> B. Passengers are boarding.</label>
+                        <label class="option"><input type="radio" name="q21" value="C"> C. Passengers boards.</label>
+                    </div>
+                </div>
+                <div style="margin-top: 20px;">
+                    <p><strong>22. Identify the correct timeline:</strong></p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q22" value="A"> A. BA109 leaves later than LH900.</label>
+                        <label class="option"><input type="radio" name="q22" value="B"> B. BA109 leaves at 09:00, LH900 leaves at 14:00.</label>
+                        <label class="option"><input type="radio" name="q22" value="C"> C. Both are leaving now.</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Q23-25 Graph -->
+        <div class="question-panel">
+            <div class="panel-header" onclick="togglePanel(this)">
+                <div class="panel-title"><span class="panel-number">23-25</span> Coffee Price Trends</div>
+                <span class="panel-toggle">+</span>
+            </div>
+            <div class="panel-content">
+                <div class="graph-container">
+                    <div style="text-align:center; font-weight:bold; margin-bottom:10px;">Price of Coffee ($) Over 10 Years</div>
+                    <div class="bar-graph">
+                        <div class="bar" style="height: 40%;"><span>$2</span></div>
+                        <div class="bar" style="height: 55%;"><span>$2.75</span></div>
+                        <div class="bar" style="height: 70%;"><span>$3.50</span></div>
+                        <div class="bar" style="height: 85%;"><span>$4.25</span></div>
+                        <div class="bar" style="height: 100%;"><span>$5</span></div>
+                    </div>
+                    <div style="display:flex; justify-content:space-around; font-size:0.8em; margin-top:5px;">
+                        <span>2014</span><span>2016</span><span>2018</span><span>2020</span><span>2024</span>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <p><strong>23. Describe the trend:</strong></p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q23" value="A"> A. The price becomes expensive.</label>
+                        <label class="option"><input type="radio" name="q23" value="B"> B. The price is becoming more expensive.</label>
+                        <label class="option"><input type="radio" name="q23" value="C"> C. The price becomes cheaper.</label>
+                    </div>
+                </div>
+                <div style="margin-top: 20px;">
+                    <p><strong>24. If the graph line was flat, what sentence would fit?</strong></p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q24" value="A"> A. The price stays the same.</label>
+                        <label class="option"><input type="radio" name="q24" value="B"> B. The price is staying the same.</label>
+                        <label class="option"><input type="radio" name="q24" value="C"> C. The price is always staying.</label>
+                    </div>
+                </div>
+                <div style="margin-top: 20px;">
+                    <p><strong>25. "People ______ more coffee these days." (Based on trend)</strong></p>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="q25" value="A"> A. drink</label>
+                        <label class="option"><input type="radio" name="q25" value="B"> B. are drinking</label>
+                        <label class="option"><input type="radio" name="q25" value="C"> C. drinks</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="section">
+        <h2 class="section-title">Section 2: Open-Ended Questions (50 marks)</h2>
+        <div class="section-subtitle">10 Questions • 5 Marks Each • Embedded Data Analysis Required</div>
+
+        <!-- Q26 -->
+        <div class="question-panel">
+            <div class="panel-header" onclick="togglePanel(this)">
+                <div class="panel-title"><span class="panel-number">26</span> Verb Frequency Analysis</div>
+                <span class="panel-toggle">+</span>
+            </div>
+            <div class="panel-content">
+                <div class="question-text">The table shows verb usage. Which single verb form appears most frequently in <strong>ALL contexts combined</strong>?</div>
+                <table class="data-table">
+                    <thead><tr><th>Context</th><th>Work (base)</th><th>Works (-s)</th></tr></thead>
+                    <tbody>
+                        <tr><td>Routines</td><td>15</td><td>18</td></tr>
+                        <tr><td>Facts</td><td>0</td><td>25</td></tr>
+                        <tr><td>Stories</td><td>10</td><td>8</td></tr>
+                        <tr><td>Schedules</td><td>0</td><td>20</td></tr>
+                    </tbody>
+                </table>
+                <input type="text" class="open-input" placeholder="Your Answer...">
+            </div>
+        </div>
+
+        <!-- Q27 -->
+        <div class="question-panel">
+            <div class="panel-header" onclick="togglePanel(this)">
+                <div class="panel-title"><span class="panel-number">27</span> Venn Diagram: Dual-Category Verbs</div>
+                <span class="panel-toggle">+</span>
+            </div>
+            <div class="panel-content">
+                <div class="question-text">Identify <strong>ONE verb</strong> that fits in the intersection ("?") of the Venn diagram.</div>
+                <div class="venn-container">
+                    <div class="venn-circle venn-left">Stative</div>
+                    <div class="venn-circle venn-right">Dynamic</div>
+                    <div class="venn-center">?</div>
+                </div>
+                <input type="text" class="open-input" placeholder="Your Answer...">
+            </div>
+        </div>
+
+        <!-- Q28 -->
+        <div class="question-panel">
+            <div class="panel-header" onclick="togglePanel(this)">
+                <div class="panel-title"><span class="panel-number">28</span> Timeline Sentence Completion</div>
+                <span class="panel-toggle">+</span>
+            </div>
+            <div class="panel-content">
+                <div class="timeline">
+                    <div class="timeline-point"><div class="marker"></div>7:00 AM<br>Wake up</div>
+                    <div class="timeline-point"><div class="marker current"></div>8:00 AM<br><strong>(Now) Eating</strong></div>
+                    <div class="timeline-point"><div class="marker"></div>4:00 PM<br>Math class</div>
+                </div>
+                <div class="question-text">Complete: "Sarah usually ______ (study) at 4:00 PM, but right now she ______ (eat) breakfast."</div>
+                <input type="text" class="open-input" placeholder="Your Answer (two verbs)...">
+            </div>
+        </div>
+
+        <!-- Q29 -->
+        <div class="question-panel">
+            <div class="panel-header" onclick="togglePanel(this)">
+                <div class="panel-title"><span class="panel-number">29</span> Grammatical Rule Identification</div>
+                <span class="panel-toggle">+</span>
+            </div>
+            <div class="panel-content">
+                <div class="question-text">70% of students incorrectly wrote: "She is seeming tired." What specific rule makes this incorrect?</div>
+                <input type="text" class="open-input" placeholder="Name the rule...">
+            </div>
+        </div>
+
+        <!-- Q30 -->
+        <div class="question-panel">
+            <div class="panel-header" onclick="togglePanel(this)">
+                <div class="panel-title"><span class="panel-number">30</span> Stative vs Dynamic</div>
+                <span class="panel-toggle">+</span>
+            </div>
+            <div class="panel-content">
+                <table class="data-table">
+                    <thead><tr><th>Sentence</th><th>Category (Stative/Dynamic)</th></tr></thead>
+                    <tbody>
+                        <tr><td>The soup tastes salty.</td><td>?</td></tr>
+                        <tr><td>The chef is tasting the soup.</td><td>?</td></tr>
+                    </tbody>
+                </table>
+                <input type="text" class="open-input" placeholder="Your Answer (e.g. 1 is ..., 2 is ...)">
+            </div>
+        </div>
+
+        <!-- Q31 -->
+        <div class="question-panel">
+            <div class="panel-header" onclick="togglePanel(this)">
+                <div class="panel-title"><span class="panel-number">31</span> Register Differences</div>
+                <span class="panel-toggle">+</span>
+            </div>
+            <div class="panel-content">
+                <div class="question-text">According to the graph, "Present Simple for future" appears 45 times in Travel Writing but only 5 times in Personal Letters. Why?</div>
+                <div class="graph-container">
+                    <div class="bar-graph">
+                        <div class="bar" style="height: 90%"><span style="top:-20px">45</span><span class="bar-label">Travel</span></div>
+                        <div class="bar" style="height: 10%"><span style="top:-20px">5</span><span class="bar-label">Personal</span></div>
+                    </div>
+                </div>
+                <input type="text" class="open-input" placeholder="Explain briefly...">
+            </div>
+        </div>
+
+        <!-- Q32 -->
+        <div class="question-panel">
+            <div class="panel-header" onclick="togglePanel(this)">
+                <div class="panel-title"><span class="panel-number">32</span> Incorrect Grammar Demo</div>
+                <span class="panel-toggle">+</span>
+            </div>
+            <div class="panel-content">
+                <div class="question-text">Rewrite "She owns a car" using incorrect grammar (continuous form) to demonstrate the Stative Verb error.</div>
+                <input type="text" class="open-input" placeholder="Incorrect sentence...">
+            </div>
+        </div>
+
+        <!-- Q33 -->
+        <div class="question-panel">
+            <div class="panel-header" onclick="togglePanel(this)">
+                <div class="panel-title"><span class="panel-number">33</span> Question Flowchart</div>
+                <span class="panel-toggle">+</span>
+            </div>
+            <div class="panel-content">
+                <div style="background:#f7fafc; padding:15px; border-radius:8px; font-family:monospace;">
+                    Start: Question needed?<br>
+                    &nbsp;&nbsp;↓<br>
+                    Is verb "to be"? → NO → <strong>Add Do/Does</strong><br>
+                    &nbsp;&nbsp;↓ YES<br>
+                    Invert Subject
+                </div>
+                <div class="question-text" style="margin-top:10px;">For "They play football", which path leads to the correct question?</div>
+                <input type="text" class="open-input" placeholder="Your Answer...">
+            </div>
+        </div>
+
+        <!-- Q34 -->
+        <div class="question-panel">
+            <div class="panel-header" onclick="togglePanel(this)">
+                <div class="panel-title"><span class="panel-number">34</span> Headline Conversion</div>
+                <span class="panel-toggle">+</span>
+            </div>
+            <div class="panel-content">
+                <div class="question-text">Convert to a headline using Present Simple: "A famous businessman purchased a corporation yesterday."</div>
+                <input type="text" class="open-input" placeholder="Headline...">
+            </div>
+        </div>
+
+        <!-- Q35 -->
+        <div class="question-panel">
+            <div class="panel-header" onclick="togglePanel(this)">
+                <div class="panel-title"><span class="panel-number">35</span> Categorization Challenge</div>
+                <span class="panel-toggle">+</span>
+            </div>
+            <div class="panel-content">
+                <div class="question-text">Only 40% of students identify "Dual-Meaning Verbs" correctly compared to 85% for pure stative verbs. Why?</div>
+                <input type="text" class="open-input" placeholder="Reason...">
+            </div>
+        </div>
+
+    </section>
+
+    <!-- SUBMIT -->
+    <div class="submit-section">
+        <button class="submit-btn" onclick="gradeExam()">🎯 Submit & Grade Exam</button>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div>Exam Details: 35 Questions • 100 Marks • 90 Minutes</div>
+        <div style="margin-top:10px; color:#a0aec0;">Designed for Grade 7 English Grammar</div>
+    </footer>
+
+</div>
+
+<!-- RESULTS MODAL -->
+<div id="resultsModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <h2 style="color: #2d3748; margin-bottom: 20px;">Grading Report</h2>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<script>
+    function togglePanel(header) {
+        const content = header.nextElementSibling;
+        const toggle = header.querySelector('.panel-toggle');
+        content.classList.toggle('active');
+        toggle.textContent = content.classList.contains('active') ? '−' : '+';
+    }
+
+    // Styling selection
+    document.querySelectorAll('input[type="radio"]').forEach(radio => {
+        radio.addEventListener('change', function() {
+            const options = this.closest('.options').querySelectorAll('.option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            this.closest('.option').classList.add('selected');
+        });
+    });
+
+    function gradeExam() {
+        const studentName = document.getElementById('studentName').value || "Student";
+        const studentNumber = document.getElementById('studentNumber').value || "N/A";
+
+        // Correct Answers for Section 1 (Q1-25)
+        const answers = {
+            q1: 'B', q2: 'C', q3: 'C', q4: 'C', q5: 'C',
+            q6: 'C', q7: 'B', q8: 'B', q9: 'B', q10: 'D',
+            q11: 'B', q12: 'B', q13: 'A', q14: 'C', q15: 'B',
+            q16: 'B', q17: 'B', q18: 'B', q19: 'A', q20: 'B',
+            q21: 'B', q22: 'B', q23: 'B', q24: 'A', q25: 'B'
+        };
+
+        let score = 0;
+        let totalMCQ = 25;
+        let detailsHTML = `<p><strong>Student:</strong> ${studentName} (${studentNumber})</p><hr style="margin:15px 0;">`;
+
+        for (let i = 1; i <= totalMCQ; i++) {
+            const qName = 'q' + i;
+            const selected = document.querySelector(`input[name="${qName}"]:checked`);
+            let status = '<span style="color:red">✗ Incorrect</span>';
+            
+            if (selected && selected.value === answers[qName]) {
+                score++;
+                status = '<span style="color:green">✓ Correct</span>';
+            }
+            detailsHTML += `<p>Q${i}: ${status} (Correct: ${answers[qName]})</p>`;
+        }
+
+        const openEndedNote = `<div style="background:#fef5e7; padding:15px; margin-top:20px; border-left:4px solid #f39c12;">
+            <h3>Section 2: Open-Ended Review</h3>
+            <p><strong>Note to Teacher:</strong> The following answers require manual review.</p>
+            <ul>
+                <li>Q26 Answer: Works (-s) form</li>
+                <li>Q27 Answer: Have, Think, Taste, See (Any dual verb)</li>
+                <li>Q28 Answer: studies; is eating</li>
+                <li>Q29 Answer: Stative verbs cannot be continuous</li>
+                <li>Q30 Answer: 1 is Stative, 2 is Dynamic</li>
+                <li>Q31 Answer: Travel writing deals with fixed schedules/facts</li>
+                <li>Q32 Answer: She is owning a car</li>
+                <li>Q33 Answer: The NO path (Add Do/Does)</li>
+                <li>Q34 Answer: Businessman Purchases Corporation</li>
+                <li>Q35 Answer: Requires context analysis, not just word recognition</li>
+            </ul>
+        </div>`;
+
+        document.getElementById('modalBody').innerHTML = `
+            <h1 style="color:#667eea; font-size:3em; text-align:center;">${score * 2} / 50</h1>
+            <p style="text-align:center; color:#718096;">Section 1 Score (MCQ Only)</p>
+            ${detailsHTML}
+            ${openEndedNote}
+            <button onclick="downloadReport('${studentName}', '${studentNumber}', ${score*2})" style="margin-top:20px; padding:10px 20px; background:#2d3748; color:white; border:none; cursor:pointer; border-radius:5px;">Download Report</button>
+        `;
+        document.getElementById('resultsModal').style.display = 'block';
+    }
+
+    function closeModal() {
+        document.getElementById('resultsModal').style.display = 'none';
+    }
+
+    function downloadReport(name, num, score) {
+        const text = `GRADE 7 GRAMMAR REPORT\nStudent: ${name} (${num})\nMCQ Score: ${score}/50\nDate: ${new Date().toLocaleDateString()}`;
+        const blob = new Blob([text], { type: 'text/plain' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'Report.txt';
+        a.click();
+    }
+
+    // Window click to close modal
+    window.onclick = function(event) {
+        if (event.target == document.getElementById('resultsModal')) {
+            closeModal();
+        }
+    }
+</script>
+
+</body>
+</html>
